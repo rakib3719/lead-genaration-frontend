@@ -7,34 +7,36 @@ export default function HowItWorks() {
       icon: <FiEdit className="w-6 h-6" />,
       title: "Fill Our Quick Form",
       description: "30-second request submission - no lengthy paperwork required",
-      accent: "bg-[#ffe6ee] text-[#e60459]"
+      accent: "bg-[#e60459]/20 text-[#e60459]"
     },
     {
       icon: <FiUser className="w-6 h-6" />,
       title: "Get Matched Instantly",
       description: "We connect you with top-rated local plumbers in your area",
-      accent: "bg-[#e6f7ff] text-[#00a0d2]"
+      accent: "bg-[#e60459]/10 text-[#e60459]"
     },
     {
       icon: <FiTool className="w-6 h-6" />,
       title: "Receive Fast Service",
       description: "Same-day or within hours professional plumbing service",
-      accent: "bg-[#e6ffee] text-[#00b074]"
+      accent: "bg-[#e60459]/10 text-[#e60459]"
     }
   ];
 
   return (
-    <section id='op' className="py-16 md:py-24 bg-gradient-to-b from-white to-gray-50">
-      <div className="container mx-auto px-4">
+    <section id='op' className="py-20 md:py-28 relative bg-gradient-to-b from-black via-gray-900 to-black text-white">
+      <div className="absolute inset-0 bg-[url('/dark-texture.png')] opacity-10"></div>
+
+      <div className="container mx-auto px-4 relative z-10">
         {/* Section Header */}
         <div className="text-center mb-16">
-          <span className="inline-block px-4 py-1 text-sm font-semibold text-[#e60459] bg-[#ffe6ee] rounded-full mb-4">
+          <span className="inline-block px-4 py-1 text-sm font-semibold text-[#e60459] bg-[#e60459]/20 rounded-full mb-4">
             Our Process
           </span>
-          <h2 className="text-3xl md:text-4xl lg:text-5xl font-bold text-gray-900 mb-4">
+          <h2 className="text-3xl md:text-4xl lg:text-5xl font-extrabold text-white mb-4">
             Simple <span className="text-[#e60459]">3-Step</span> Solution
           </h2>
-          <p className="text-lg text-gray-600 max-w-2xl mx-auto">
+          <p className="text-gray-300 max-w-2xl mx-auto">
             Getting quality plumbing service has never been easier with our streamlined process
           </p>
         </div>
@@ -42,11 +44,11 @@ export default function HowItWorks() {
         {/* Steps */}
         <div className="flex flex-col md:flex-row items-stretch justify-center gap-6 max-w-5xl mx-auto">
           {steps.map((step, index) => (
-            <div key={index} className="flex-1 group">
+            <div key={index} className="flex-1 group relative">
               {/* Step Card */}
-              <div className="h-full bg-white p-8 rounded-xl shadow-md transition-all duration-300 border border-gray-100 flex flex-col items-center text-center">
+              <div className="h-full bg-white/5 p-8 rounded-2xl shadow-lg border border-white/10 flex flex-col items-center text-center transition-all duration-300 hover:shadow-pink-500/30">
                 {/* Step Number */}
-                <div className="w-12 h-12 flex items-center justify-center rounded-full bg-white border-4 border-gray-100 text-gray-800 font-bold text-xl mb-6 relative -mt-14 shadow-sm">
+                <div className="w-12 h-12 flex items-center justify-center rounded-full bg-white/10 border-4 border-white/20 text-white font-bold text-xl mb-6 relative -mt-14 shadow-sm">
                   {index + 1}
                 </div>
                 
@@ -56,10 +58,10 @@ export default function HowItWorks() {
                 </div>
                 
                 {/* Content */}
-                <h3 className="text-xl font-bold text-gray-900 mb-3">
+                <h3 className="text-xl font-bold text-white mb-3">
                   {step.title}
                 </h3>
-                <p className="text-gray-600 mb-6 flex-grow">
+                <p className="text-gray-300 mb-6 flex-grow">
                   {step.description}
                 </p>
               </div>
@@ -67,7 +69,7 @@ export default function HowItWorks() {
               {/* Arrow (desktop only) */}
               {index < steps.length - 1 && (
                 <div className="hidden md:flex items-center justify-center my-4">
-                  <svg className="w-8 h-8 text-gray-300" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                  <svg className="w-8 h-8 text-gray-600" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
                     <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M13 5l7 7-7 7M5 5l7 7-7 7" />
                   </svg>
                 </div>
@@ -78,12 +80,11 @@ export default function HowItWorks() {
 
         {/* CTA */}
         <div className="mt-16 text-center">
-          <button className="px-8 py-4 bg-gradient-to-r birthstone from-[#e60459] to-[#ff3366] text-white font-semibold rounded-full transition-all duration-300 transform cursor-pointer">
+          {/* <button className="px-8 py-4 bg-gradient-to-r from-[#e60459] to-[#ff3366] text-white font-semibold rounded-full transition-all duration-300 transform hover:scale-105">
             Start Your Service Now
-          </button>
+          </button> */}
         </div>
       </div>
     </section>
   );
 }
-

@@ -49,7 +49,7 @@ const Header = () => {
   return (
     <nav className={`fixed top-0 left-0 right-0 z-50 w-full transition-all duration-500 ${
       isScrolled 
-        ? 'bg-white shadow-md ' 
+        ? 'bg-gray-900 shadow-md ' 
         : 'bg-transparent shadow-md'
     }`}>
       <div className="items-center px-4 max-w-screen-xl mx-auto md:flex md:px-8">
@@ -99,10 +99,10 @@ const Header = () => {
                     isScrolled 
                       ? activeSection === item.path 
                         ? `text-[${mainColor}] font-bold` 
-                        : 'text-gray-600 hover:text-[#e60459]'
+                        : 'text-gray-200 hover:text-[#e60459]'
                       : activeSection === item.path 
                         ? `text-[${mainColor}] font-bold` 
-                        : 'text-gray-800 hover:text-[#e60459] md:text-white'
+                        : 'text-gray-200 hover:text-[#e60459] md:text-white'
                   }`}
                   style={activeSection === item.path ? { color: mainColor, fontWeight: 'bold' } : {}}
                 >

@@ -4,11 +4,11 @@
 3 silly config load:file:C:\Program Files\nodejs\node_modules\npm\npmrc
 4 silly config load:file:C:\project\Project-4(lead-genaration)\frontend\flamequercher\.npmrc
 5 silly config load:file:C:\Users\rakib\.npmrc
-6 silly config load:file:C:\Program Files\nodejs\npm-global\etc\npmrc
+6 silly config load:file:C:\Users\rakib\npm-global\etc\npmrc
 7 verbose title npm run build
 8 verbose argv "run" "build"
-9 verbose logfile logs-max:10 dir:C:\project\Project-4(lead-genaration)\frontend\flamequercher\UsersmynameAppDataRoamingnpm-cache\_logs\2025-08-16T12_09_02_952Z-
-10 verbose logfile C:\project\Project-4(lead-genaration)\frontend\flamequercher\UsersmynameAppDataRoamingnpm-cache\_logs\2025-08-16T12_09_02_952Z-debug-0.log
+9 verbose logfile logs-max:10 dir:C:\project\Project-4(lead-genaration)\frontend\flamequercher\UsersmynameAppDataRoamingnpm-cache\_logs\2025-08-29T06_24_38_153Z-
+10 verbose logfile C:\project\Project-4(lead-genaration)\frontend\flamequercher\UsersmynameAppDataRoamingnpm-cache\_logs\2025-08-29T06_24_38_153Z-debug-0.log
 11 silly logfile start cleaning logs, removing 1 files
 12 silly logfile done cleaning log files
 13 verbose cwd C:\project\Project-4(lead-genaration)\frontend\flamequercher

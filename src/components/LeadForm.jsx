@@ -81,39 +81,40 @@ const [loading, setLoading] = useState(false)
   };
 
   return (
-    <div className='container mx-auto'>
+    <div className='bg-gradient-to-b from-black via-gray-900 to-black'> 
+      <div className='container bg-gradient-to-b from-black via-gray-900 to-black mx-auto'>
       <Toaster/>
       <div className="text-center mb-12">
-        <span className="inline-block px-4 py-1 text-sm font-semibold text-[#e60459] bg-[#ffe6ee] rounded-full mb-4">
+        <span className="inline-block px-4 py-1 text-sm font-semibold text-[#e60459] bg-gradient-to-b from-black via-gray-900 to-black rounded-full mb-4">
           Get Started
         </span>
-        <h2 className="text-3xl md:text-4xl font-bold text-gray-900 mb-4">
+        <h2 className="text-3xl text-white md:text-4xl font-bold text-gray-900 mb-4">
           Request Your <span className="text-[#e60459]">Service Now</span>
         </h2>
-        <p className="text-lg text-gray-600">
+        <p className="text-lg text-gray-200">
           Fill out this quick form and we'll contact you within 30 minutes
         </p>
       </div>
 
-      <section className="py-16 lg:flex items-center md:py-24 bg-white">
+      <section className="py-16 lg:flex items-center md:py-24 bg-gradient-to-b from-black via-gray-900 to-black">
         <div className='flex-1'>
           <Image src={formImage} alt='form-img'/>
         </div>
 
         <div className="flex-1 mt-24 lg:mt-0">
           <div className="mx-auto">
-            <div className="bg-white rounded-xl overflow-hidden border border-gray-100">
+            <div className="  bg-gradient-to-b from-black via-gray-900 to-black rounded-xl overflow-hidden border border-gray-600">
               <div className="bg-gradient-to-r from-[#e60459] to-[#ff3366] p-6 text-white">
                 <h3 className="text-xl font-bold flex items-center">
                   <FiUser className="mr-2" /> Service Request Form
                 </h3>
               </div>
 
-              <form id='form' onSubmit={handleSubmit} className="p-6 md:p-8">
+              <form id='form' onSubmit={handleSubmit} className="p-6 text-white md:p-8">
                 <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
                   {/* Name */}
                   <div className="relative">
-                    <label htmlFor="name" className="block text-sm font-medium text-gray-700 mb-1">
+                    <label htmlFor="name" className="block text-sm font-medium text-gray-100 mb-1">
                       Full Name *
                     </label>
                     <div className="relative">
@@ -133,7 +134,7 @@ const [loading, setLoading] = useState(false)
 
                   {/* Phone */}
                   <div className="relative">
-                    <label htmlFor="phone" className="block text-sm font-medium text-gray-700 mb-1">
+                    <label htmlFor="phone" className="block text-sm font-medium text-gray-100 mb-1">
                       Phone Number *
                     </label>
                     <div className="relative">
@@ -153,7 +154,7 @@ const [loading, setLoading] = useState(false)
 
                   {/* Email */}
                   <div className="relative">
-                    <label htmlFor="email" className="block text-sm font-medium text-gray-700 mb-1">
+                    <label htmlFor="email" className="block text-sm font-medium text-gray-100 mb-1">
                       Email Address *
                     </label>
                     <div className="relative">
@@ -173,7 +174,7 @@ const [loading, setLoading] = useState(false)
 
                   {/* Property Address */}
                   <div className="relative">
-                    <label htmlFor="propertyAddress" className="block text-sm font-medium text-gray-700 mb-1">
+                    <label htmlFor="propertyAddress" className="block text-sm font-medium text-gray-100 mb-1">
                       Property Address *
                     </label>
                     <div className="relative">
@@ -193,7 +194,7 @@ const [loading, setLoading] = useState(false)
 
                   {/* City */}
                   <div className="relative">
-                    <label htmlFor="city" className="block text-sm font-medium text-gray-700 mb-1">
+                    <label htmlFor="city" className="block text-sm font-medium text-gray-100 mb-1">
                       City *
                     </label>
                     <div className="relative">
@@ -213,7 +214,7 @@ const [loading, setLoading] = useState(false)
 
                   {/* State */}
                   <div className="relative">
-                    <label htmlFor="state" className="block text-sm font-medium text-gray-700 mb-1">
+                    <label htmlFor="state" className="block text-sm font-medium text-gray-100 mb-1">
                       State *
                     </label>
                     <input
@@ -230,7 +231,7 @@ const [loading, setLoading] = useState(false)
 
                   {/* Zip */}
                   <div className="relative">
-                    <label htmlFor="zip" className="block text-sm font-medium text-gray-700 mb-1">
+                    <label htmlFor="zip" className="block text-sm font-medium text-gray-100 mb-1">
                       ZIP Code *
                     </label>
                     <input
@@ -247,7 +248,7 @@ const [loading, setLoading] = useState(false)
 
                   {/* Well Water */}
                   <div className="relative">
-                    <label htmlFor="wellWater" className="block text-sm font-medium text-gray-700 mb-1">
+                    <label htmlFor="wellWater" className="block text-sm font-medium text-gray-100 mb-1">
                       Are you on well water? *
                     </label>
                     <select
@@ -267,7 +268,7 @@ const [loading, setLoading] = useState(false)
 
                   {/* Tank Size */}
                   <div className="relative">
-                    <label htmlFor="tankSize" className="block text-sm font-medium text-gray-700 mb-1">
+                    <label htmlFor="tankSize" className="block text-sm font-medium text-gray-100 mb-1">
                       Size of Tank (if applicable)
                     </label>
                     <input
@@ -283,7 +284,7 @@ const [loading, setLoading] = useState(false)
 
                   {/* Home Size */}
                   <div className="relative">
-                    <label htmlFor="homeSize" className="block text-sm font-medium text-gray-700 mb-1">
+                    <label htmlFor="homeSize" className="block text-sm font-medium text-gray-100 mb-1">
                       Size of Home (Square Feet) *
                     </label>
                     <input
@@ -300,7 +301,7 @@ const [loading, setLoading] = useState(false)
 
                   {/* Stories */}
                   <div className="relative">
-                    <label htmlFor="stories" className="block text-sm font-medium text-gray-700 mb-1">
+                    <label htmlFor="stories" className="block text-sm font-medium text-gray-100 mb-1">
                       Number of Stories *
                     </label>
                     <select
@@ -320,7 +321,7 @@ const [loading, setLoading] = useState(false)
 
                   {/* Best Time to Call */}
                   <div className="relative">
-                    <label htmlFor="bestTimeToCall" className="block text-sm font-medium text-gray-700 mb-1">
+                    <label htmlFor="bestTimeToCall" className="block text-sm font-medium text-gray-100 mb-1">
                       Best Time to Call *
                     </label>
                     <select
@@ -339,7 +340,7 @@ const [loading, setLoading] = useState(false)
 
                   {/* Service Date */}
                   {/* <div className="relative">
-                    <label htmlFor="serviceDate" className="block text-sm font-medium text-gray-700 mb-1">
+                    <label htmlFor="serviceDate" className="block text-sm font-medium text-gray-100 mb-1">
                       Preferred Service Date
                     </label>
                     <div className="relative">
@@ -357,7 +358,7 @@ const [loading, setLoading] = useState(false)
 
                   {/* Service Needed */}
                   {/* <div className="relative">
-                    <label htmlFor="serviceNeeded" className="block text-sm font-medium text-gray-700 mb-1">
+                    <label htmlFor="serviceNeeded" className="block text-sm font-medium text-gray-100 mb-1">
                       Service Needed *
                     </label>
                     <div className="relative">
@@ -385,7 +386,7 @@ const [loading, setLoading] = useState(false)
 
                 {/* Message */}
                 <div className="mt-6">
-                  <label htmlFor="message" className="block text-sm font-medium text-gray-700 mb-1">
+                  <label htmlFor="message" className="block text-sm font-medium text-gray-100 mb-1">
                     Additional Details
                   </label>
                   <div className="relative">
@@ -423,6 +424,7 @@ const [loading, setLoading] = useState(false)
           </div>
         </div>
       </section>
+    </div>
     </div>
   );
 }
