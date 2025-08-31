@@ -11,7 +11,7 @@ const Header = () => {
   const navigation = [
     { title: "Why Choose Us", path: "#wcu" },
     { title: "Our Process", path: "#op" },
-    { title: "Our Coverage", path: "#OurCoverage" },
+    { title: "Privecy Policy", path: "/policy" },
   ]
 
   const pathname = usePathname()
@@ -89,25 +89,28 @@ const Header = () => {
           <ul className="justify-center items-center space-y-6 md:space-y-0 md:flex md:space-x-6">
             {navigation.map((item, idx) => (
               <li key={idx}>
-                <a 
-                  href={item.path}
-                  onClick={(e) => {
-                    e.preventDefault()
-                    handleNavClick(item.path)
-                  }}
-                  className={`transition-colors duration-500 ${
-                    isScrolled 
-                      ? activeSection === item.path 
-                        ? `text-[${mainColor}] font-bold` 
-                        : 'text-gray-200 hover:text-[#e60459]'
-                      : activeSection === item.path 
-                        ? `text-[${mainColor}] font-bold` 
-                        : 'text-gray-200 hover:text-[#e60459] md:text-white'
-                  }`}
-                  style={activeSection === item.path ? { color: mainColor, fontWeight: 'bold' } : {}}
-                >
-                  {item.title}
-                </a>
+               <a 
+  href={item.path}
+  onClick={(e) => {
+    if (item.path.startsWith("#")) {
+      e.preventDefault()
+      handleNavClick(item.path)
+    }
+    // যদি path "/" দিয়ে শুরু হয়, তাহলে normal link এর মতো কাজ করবে
+  }}
+  className={`transition-colors duration-500 ${
+    isScrolled 
+      ? activeSection === item.path 
+        ? `text-[${mainColor}] font-bold` 
+        : 'text-gray-200 hover:text-[#e60459]'
+      : activeSection === item.path 
+        ? `text-[${mainColor}] font-bold` 
+        : 'text-gray-200 hover:text-[#e60459] md:text-white'
+  }`}
+  style={activeSection === item.path ? { color: mainColor, fontWeight: 'bold' } : {}}
+>
+  {item.title}
+</a>
               </li>
             ))}
           </ul>

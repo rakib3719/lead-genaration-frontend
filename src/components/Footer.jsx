@@ -1,5 +1,6 @@
 import React from 'react';
-import { FaPhone, FaEnvelope, FaMapMarkerAlt, FaFacebook, FaTwitter, FaInstagram, FaLinkedin } from 'react-icons/fa';
+import { FaEnvelope, FaMapMarkerAlt, FaFacebook, FaTwitter, FaInstagram, FaLinkedin } from 'react-icons/fa';
+import { FaXTwitter } from "react-icons/fa6";
 
 export default function Footer() {
   return (
@@ -9,71 +10,71 @@ export default function Footer() {
           {/* Company Info */}
           <div className="lg:col-span-2">
             <h3 className="text-2xl font-bold mb-6 flex items-center">
-              <span className="text-[#e60459] birthstone">FlameQuencher
-</span>
-         
+              <span className="text-[#e60459] birthstone">FlameQuencher</span>
             </h3>
             <p className="text-gray-400 mb-6">
-              Providing premium plumbing and fire protection services across California with 24/7 emergency support and guaranteed satisfaction.
+              Serving the entire United States from beautiful Templeton, CA.
             </p>
             <div className="flex space-x-4">
-              <a href="#" className="text-gray-400 hover:text-[#e60459] transition-colors">
+              <a href="https://www.facebook.com/profile.php?id=61579722980970" target="_blank" rel="noopener noreferrer" className="text-gray-400 hover:text-[#e60459] transition-colors">
                 <FaFacebook className="w-6 h-6" />
               </a>
-              <a href="#" className="text-gray-400 hover:text-[#e60459] transition-colors">
-                <FaTwitter className="w-6 h-6" />
+              <a href="https://x.com/flamequencher" target="_blank" rel="noopener noreferrer" className="text-gray-400 hover:text-[#e60459] transition-colors">
+                <FaXTwitter className="w-6 h-6" />
               </a>
-              <a href="#" className="text-gray-400 hover:text-[#e60459] transition-colors">
+              <a href="https://www.instagram.com/flamequencher/" target="_blank" rel="noopener noreferrer" className="text-gray-400 hover:text-[#e60459] transition-colors">
                 <FaInstagram className="w-6 h-6" />
               </a>
-              <a href="#" className="text-gray-400 hover:text-[#e60459] transition-colors">
+              <a href="#" target="_blank" rel="noopener noreferrer" className="text-gray-400 hover:text-[#e60459] transition-colors">
                 <FaLinkedin className="w-6 h-6" />
               </a>
             </div>
           </div>
 
-          {/* Quick Links */}
-       <div>
-            <h4 className="text-lg font-semibold mb-6 border-b border-gray-700 pb-2">Contact Us</h4>
+          {/* Contact & Email Info */}
+          <div>
+            <h4 className="text-lg font-semibold mb-6 border-b border-gray-700 pb-2">Contact & Email</h4>
             <ul className="space-y-4">
               <li className="flex items-start">
-                <FaPhone className="text-[#e60459] mt-1 mr-3 flex-shrink-0" />
+                <FaEnvelope className="text-[#e60459] mt-1 mr-3 flex-shrink-0" />
                 <div>
-                  <p className="text-gray-400">24/7 Emergency Line</p>
-                  <a href="tel:+18005551234" className="font-medium hover:text-[#e60459] transition-colors">(800) 555-1234</a>
+                  <p className="text-gray-400">Info Email</p>
+                  <a href="mailto:info@flamequencher.com" className="font-medium hover:text-[#e60459] transition-colors">info@flamequencher.com</a>
                 </div>
               </li>
               <li className="flex items-start">
                 <FaEnvelope className="text-[#e60459] mt-1 mr-3 flex-shrink-0" />
                 <div>
-                  <p className="text-gray-400">Email Us</p>
-                  <a href="mailto:contact@californiaplumbingpros.com" className="font-medium hover:text-[#e60459] transition-colors">contact@californiaplumbingpros.com</a>
+                  <p className="text-gray-400">Support Email</p>
+                  <a href="mailto:support@flamequencher.com" className="font-medium hover:text-[#e60459] transition-colors">support@flamequencher.com</a>
+                </div>
+              </li>
+              <li className="flex items-start">
+                <FaEnvelope className="text-[#e60459] mt-1 mr-3 flex-shrink-0" />
+                <div>
+                  <p className="text-gray-400">Marketing Email</p>
+                  <a href="mailto:marketing@flamequencher.com" className="font-medium hover:text-[#e60459] transition-colors">marketing@flamequencher.com</a>
                 </div>
               </li>
               <li className="flex items-start">
                 <FaMapMarkerAlt className="text-[#e60459] mt-1 mr-3 flex-shrink-0" />
                 <div>
                   <p className="text-gray-400">Headquarters</p>
-                  <p>123 Plumbing Way, Los Angeles, CA 90001</p>
+                  <p>Templeton, CA, USA</p>
                 </div>
               </li>
             </ul>
           </div>
-
-     
-
-          {/* Contact Info */}
-       
         </div>
 
         {/* Bottom Bar */}
         <div className="border-t border-gray-800 mt-12 pt-8 flex flex-col md:flex-row justify-between items-center">
           <p className="text-gray-500 text-sm mb-4 md:mb-0">
-            © {new Date().getFullYear()} California Plumbing Pros. All rights reserved.
+            © 2025 FlameQuencher ™. All rights reserved.
           </p>
           <div className="flex space-x-6">
-            <a href="#" className="text-gray-500 hover:text-[#e60459] transition-colors text-sm">Privacy Policy</a>
-            <a href="#" className="text-gray-500 hover:text-[#e60459] transition-colors text-sm">Terms of Service</a>
+            <a href="/policy" className="text-gray-500 hover:text-[#e60459] transition-colors text-sm">Privacy Policy</a>
+            <a href="/terms" className="text-gray-500 hover:text-[#e60459] transition-colors text-sm">Terms of Service</a>
             <a href="#" className="text-gray-500 hover:text-[#e60459] transition-colors text-sm">Licenses</a>
           </div>
         </div>

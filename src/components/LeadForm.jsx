@@ -1,14 +1,16 @@
 'use client'
 import React, { useState } from 'react';
-import { FiUser, FiPhone, FiMail, FiMapPin, FiCalendar, FiMessageSquare, FiHome } from 'react-icons/fi';
+import { FiUser, FiPhone, FiMail, FiMapPin, FiCalendar, FiMessageSquare, FiHome, FiCheck } from 'react-icons/fi';
 import formImage from '@/assets/form.png'
 import Image from 'next/image';
 import axios from 'axios';
 import toast, { Toaster } from 'react-hot-toast';
+import Swal from 'sweetalert2';
 
 export default function LeadForm() {
 
 const [loading, setLoading] = useState(false)
+  const [showSuccess, setShowSuccess] = useState(false);
   const [formData, setFormData] = useState({
     name: '',
     phoneNumber: '',
@@ -16,6 +18,7 @@ const [loading, setLoading] = useState(false)
     propertyAddress: '',
     city: '',
     state: '',
+    county : '',
     zip: '',
     wellWater: '',
     tankSize: '',
@@ -52,38 +55,84 @@ const [loading, setLoading] = useState(false)
     }));
   };
 
-  const handleSubmit = async(e) => {
+   const handleSubmit = async (e) => {
     e.preventDefault();
-    setLoading(true)
-    console.log('Form submitted:', formData);
-    try {
-
+    setLoading(true);
     
-
-
+    try {
       const data = await axios.post('https://lead-genaration-backend.vercel.app/api/lead', formData);
-
-
-      console.log(data, "Data Saved ")
-      if(data.status === 200){
-        setLoading(false);
-        toast.success("Information Sent Successfully")
-
-      }
-
-      setLoading(false)
       
-    } catch (error) {
-      console.log(error)
-      toast.error(error?.message || "Something went wrong!")
-    }
+      if (data.status === 200) {
+        setLoading(false);
 
+        e.target.reset();
+        setFormData({
+          name: '',
+          phoneNumber: '',
+          email: '',
+          propertyAddress: '',
+          city: '',
+          state: '',
+          county: '',
+          zip: '',
+          wellWater: '',
+          tankSize: '',
+          homeSize: '',
+          stories: '',
+          bestTimeToCall: '',
+          serviceDate: '',
+          serviceNeeded: '',
+          message: '',
+        });
+        
+        // Auto-hide success message after 5 seconds
+ Swal.fire({
+  title: "Success!",
+  icon: "success",
+    text: "   Thank You.  One of our authorized FLAMEQUENCHER Estimators will be contacted you soon...",
+    background:"black",
+    color:"white",
+  draggable: true,
+  confirmButtonColor:'#e60459 '
+});
+      }
+    } catch (error) {
+      console.log(error);
+      setLoading(false);
+      toast.error(error?.message || "Something went wrong!");
+    }
   };
 
 
   // hhlw
   return (
     <div className='bg-gradient-to-b from-black via-gray-900 to-black'> 
+
+       {showSuccess && (
+            <div className="fixed  inset-0 flex items-center justify-center z-50 ">
+              <div className="bg-gradient-to-br from-gray-800 to-gray-900 rounded-xl p-8 max-w-md w-full mx-4 border border-gray-700 shadow-xl transform transition-all duration-500 scale-100 opacity-100">
+                <div className="text-center">
+                  <div className="flex justify-center mb-6">
+                    <div className="w-20 h-20 rounded-full bg-gradient-to-r from-green-500 to-teal-400 flex items-center justify-center animate-pulse">
+                      <FiCheck className="text-white text-4xl" />
+                    </div>
+                  </div>
+                  
+                  <h3 className="text-2xl font-bold text-white mb-4">Success!</h3>
+                  <p className="text-gray-300 mb-6">
+               Thank You.  One of our authorized FLAMEQUENCHER Estimators will be contacted you soon...
+                  </p>
+                  
+                  <button
+                    onClick={() => setShowSuccess(false)}
+                    className="px-6 py-3 bg-gradient-to-r from-[#e60459] to-[#ff3366] text-white font-semibold rounded-lg hover:opacity-90 transition-all"
+                  >
+                    Close
+                  </button>
+                </div>
+              </div>
+            </div>
+          )}
       <div className='container bg-gradient-to-b from-black via-gray-900 to-black mx-auto'>
       <Toaster/>
       <div className="text-center mb-12">
@@ -230,6 +279,21 @@ const [loading, setLoading] = useState(false)
                       placeholder="CA"
                     />
                   </div>
+                  <div className="relative">
+                    <label htmlFor="county" className="block text-sm font-medium text-gray-100 mb-1">
+                       County *
+                    </label>
+                    <input
+                      type="text"
+                      id="county"
+                      name="county"
+                      required
+                      value={formData.county}
+                      onChange={handleChange}
+                      className="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-[#e60459] focus:border-[#e60459] transition-all"
+                      placeholder="CA"
+                    />
+                  </div>
 
                   {/* Zip */}
                   <div className="relative">
@@ -250,7 +314,7 @@ const [loading, setLoading] = useState(false)
 
                   {/* Well Water */}
                   <div className="relative">
-                    <label htmlFor="wellWater" className="block text-sm font-medium text-gray-100 mb-1">
+                    <label htmlFor="wellWater" className="block  text-sm font-medium text-gray-100 mb-1">
                       Are you on well water? *
                     </label>
                     <select
@@ -259,7 +323,7 @@ const [loading, setLoading] = useState(false)
                       required
                       value={formData.wellWater}
                       onChange={handleChange}
-                      className="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-[#e60459] focus:border-[#e60459] transition-all"
+                      className="w-full px-4 py-3 bg-gray-900 border border-gray-300 rounded-lg focus:ring-2 focus:ring-[#e60459] focus:border-[#e60459] transition-all"
                     >
                       <option value="">Select</option>
                       <option value="Yes">Yes</option>
@@ -312,7 +376,7 @@ const [loading, setLoading] = useState(false)
                       required
                       value={formData.stories}
                       onChange={handleChange}
-                      className="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-[#e60459] focus:border-[#e60459] transition-all"
+                      className="w-full px-4 py-3 bg-gray-900 border border-gray-300 rounded-lg focus:ring-2 focus:ring-[#e60459] focus:border-[#e60459] transition-all"
                     >
                       <option value="">Select</option>
                       <option value="1">1</option>
@@ -332,7 +396,7 @@ const [loading, setLoading] = useState(false)
                       required
                       value={formData.bestTimeToCall}
                       onChange={handleChange}
-                      className="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-[#e60459] focus:border-[#e60459] transition-all"
+                      className="w-full px-4 py-3 bg-gray-900 border border-gray-300 rounded-lg focus:ring-2 focus:ring-[#e60459] focus:border-[#e60459] transition-all"
                     >
                       {timeOptions.map((time, index) => (
                         <option key={index} value={time}>{time}</option>
@@ -430,3 +494,4 @@ const [loading, setLoading] = useState(false)
     </div>
   );
 }
+

@@ -4,10 +4,11 @@ import { FiClock, FiAward, FiCheckCircle, FiDollarSign } from 'react-icons/fi';
 export default function WhyChooseUs() {
   const features = [
     {
-      icon: <FiClock className="w-8 h-8" />,
-      title: "24/7 Emergency Plumbing",
-      description: "Round-the-clock service for urgent issues - we're there when you need us most, day or night."
-    },
+  icon: <FiClock className="w-8 h-8" />,
+  title: "Protect Your Home Instantly",
+  description: "A simple, effective way to shield your property from wildfires and flying embers."
+},
+
     {
       icon: <FiAward className="w-8 h-8" />,
       title: "Licensed & Insured Professionals",
@@ -64,22 +65,23 @@ export default function WhyChooseUs() {
         </div>
 
         {/* Trust Indicators */}
-        <div className="mt-16 flex flex-col md:flex-row items-center justify-center gap-8 text-gray-200">
-          <div className="flex items-center">
-            <div className="text-3xl font-bold text-white mr-3">15+</div>
-            <div>Years Experience</div>
-          </div>
-          <div className="hidden md:block w-px h-12 bg-gray-700"></div>
-          <div className="flex items-center">
-            <div className="text-3xl font-bold text-white mr-3">5,000+</div>
-            <div>Happy Customers</div>
-          </div>
-          <div className="hidden md:block w-px h-12 bg-gray-700"></div>
-          <div className="flex items-center">
-            <div className="text-3xl font-bold text-white mr-3">24/7</div>
-            <div>Availability</div>
-          </div>
-        </div>
+     <div className="mt-16 flex flex-col md:flex-row items-center justify-center gap-8 text-gray-200">
+  <div className="flex items-center">
+    <div className="text-3xl font-bold text-white mr-3">🏠</div>
+    <div>Save Your Home</div>
+  </div>
+  <div className="hidden md:block w-px h-12 bg-gray-700"></div>
+  <div className="flex items-center">
+    <div className="text-3xl font-bold text-white mr-3">💖</div>
+    <div>Protect Memories</div>
+  </div>
+  <div className="hidden md:block w-px h-12 bg-gray-700"></div>
+  <div className="flex items-center">
+    <div className="text-3xl font-bold text-white mr-3">🔥</div>
+    <div>Fire Safety</div>
+  </div>
+</div>
+
       </div>
     </section>
   );

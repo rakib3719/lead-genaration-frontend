@@ -11,22 +11,25 @@ export default function Banner() {
 
   const slides = [
     {
-      title: "Protect Your Home in California's Hilly Areas",
-      description: "Smoke and wildfires can strike anytime — our strategically placed roof sprinklers act as your safety net.",
+         title: "Is Your Home in a High Fire Danger Region?",
+      description: "A simple, straightforward and relatively inexpensive way to shield you home from flying embers and spark filled winds.",
       image: banner2.src,
-      buttonText: "Get Started"
+      buttonText: "Get Started",
+      link:'#form'
     },
     {
       title: "Get More Plumbing Jobs",
       description: "We deliver ready-to-call leads directly to your business",
       image: banner3.src,
-      buttonText: "Learn More"
+      buttonText: "Learn More",
+      link:'/form'
     },
     {
-      title: "Pay Only for Quality Leads",
-      description: "Verified customers in your service area",
+      title: "Interested in becoming a FlameQuencher Authorized Vendor? ",
+      description: "",
       image: banner4.src,
-      buttonText: "Request Quote"
+      buttonText: "Click Here",
+      link:'https://lead-dashboard-opal.vercel.app/auth/sign-up'
     }
   ];
 
@@ -126,7 +129,7 @@ export default function Banner() {
                     </p>
 
                     <a
-                      href="#form"
+                      href={slide.link}
                       className="inline-block py-4 px-10 birthstone bg-[#e60459] hover:bg-[#ff3366] rounded-full text-lg md:text-xl font-semibold shadow-xl transition-all duration-300 hover:scale-110 transform"
                     >
                       {slide.buttonText}

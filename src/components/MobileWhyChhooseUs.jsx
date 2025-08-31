@@ -66,11 +66,10 @@ const Badge = ({ children, className }) => (
 export default function MobileWhyChhooseUs() {
   const features = [
     {
-      icon: <FiClock className="w-8 h-8" />,
-      title: "24/7 Emergency Plumbing",
-      description:
-        "Round-the-clock service for urgent issues - we're there when you need us most, day or night.",
-    },
+     icon: <FiClock className="w-8 h-8" />,
+     title: "Protect Your Home Instantly",
+     description: "A simple, effective way to shield your property from wildfires and flying embers."
+   },
     {
       icon: <FiAward className="w-8 h-8" />,
       title: "Licensed & Insured Professionals",
