@@ -28,7 +28,10 @@ const [loading, setLoading] = useState(false)
     serviceDate: '',
     serviceNeeded: '',
     message: '',
- 
+    // Add these three new fields
+    muniWaterOrWell: '',
+    pool: '',
+    urbanOrRural: '',
   });
 
   const serviceOptions = [
@@ -83,13 +86,17 @@ const [loading, setLoading] = useState(false)
           serviceDate: '',
           serviceNeeded: '',
           message: '',
+          // Reset the new fields too
+          muniWaterOrWell: '',
+          pool: '',
+          urbanOrRural: '',
         });
         
         // Auto-hide success message after 5 seconds
  Swal.fire({
   title: "Success!",
   icon: "success",
-    text: "   Thank You.  One of our authorized FLAMEQUENCHER Estimators will be contacted you soon...",
+    text: "Thank You.  Someone will be reaching out within 24 hours",
     background:"black",
     color:"white",
   draggable: true,
@@ -312,6 +319,64 @@ const [loading, setLoading] = useState(false)
                     />
                   </div>
 
+                  {/* MUNI WATER OR WELL - New Field */}
+                  <div className="relative">
+                    <label htmlFor="muniWaterOrWell" className="block text-sm font-medium text-gray-100 mb-1">
+                      Water Source *
+                    </label>
+                    <select
+                      id="muniWaterOrWell"
+                      name="muniWaterOrWell"
+                      required
+                      value={formData.muniWaterOrWell}
+                      onChange={handleChange}
+                      className="w-full px-4 py-3 bg-gray-900 border border-gray-300 rounded-lg focus:ring-2 focus:ring-[#e60459] focus:border-[#e60459] transition-all"
+                    >
+                      <option value="">Select Water Source</option>
+                      <option value="Muni">Municipal Water</option>
+                      <option value="Well">Well Water</option>
+                    </select>
+                  </div>
+
+                  {/* POOL - New Field */}
+                  <div className="relative">
+                    <label htmlFor="pool" className="block text-sm font-medium text-gray-100 mb-1">
+                      Do you have a pool? *
+                    </label>
+                    <select
+                      id="pool"
+                      name="pool"
+                      required
+                      value={formData.pool}
+                      onChange={handleChange}
+                      className="w-full px-4 py-3 bg-gray-900 border border-gray-300 rounded-lg focus:ring-2 focus:ring-[#e60459] focus:border-[#e60459] transition-all"
+                    >
+                      <option value="">Select</option>
+                      <option value="Yes">Yes</option>
+                      <option value="No">No</option>
+                    </select>
+                  </div>
+
+                  {/* URBAN OR RURAL - New Field */}
+                  <div className="relative">
+                    <label htmlFor="urbanOrRural" className="block text-sm font-medium text-gray-100 mb-1">
+                      Property Location *
+                    </label>
+                    <select
+                      id="urbanOrRural"
+                      name="urbanOrRural"
+                      required
+                      value={formData.urbanOrRural}
+                      onChange={handleChange}
+                      className="w-full px-4 py-3 bg-gray-900 border border-gray-300 rounded-lg focus:ring-2 focus:ring-[#e60459] focus:border-[#e60459] transition-all"
+                    >
+                      <option value="">Select Location Type</option>
+                      <option value="Urban">Urban</option>
+                      <option value="Suburban">Suburban</option>
+                      <option value="Rural">Rural</option>
+                    </select>
+                  </div>
+
                   {/* Well Water */}
                   <div className="relative">
                     <label htmlFor="wellWater" className="block  text-sm font-medium text-gray-100 mb-1">
@@ -332,22 +397,6 @@ const [loading, setLoading] = useState(false)
                     </select>
                   </div>
 
-                  {/* Tank Size */}
-                  <div className="relative">
-                    <label htmlFor="tankSize" className="block text-sm font-medium text-gray-100 mb-1">
-                      Size of Tank (if applicable)
-                    </label>
-                    <input
-                      type="text"
-                      id="tankSize"
-                      name="tankSize"
-                      value={formData.tankSize}
-                      onChange={handleChange}
-                      className="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-[#e60459] focus:border-[#e60459] transition-all"
-                      placeholder="e.g. 50 gallons"
-                    />
-                  </div>
-
                   {/* Home Size */}
                   <div className="relative">
                     <label htmlFor="homeSize" className="block text-sm font-medium text-gray-100 mb-1">
@@ -363,26 +412,6 @@ const [loading, setLoading] = useState(false)
                       className="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-[#e60459] focus:border-[#e60459] transition-all"
                       placeholder="e.g. 2000"
                     />
-                  </div>
-
-                  {/* Stories */}
-                  <div className="relative">
-                    <label htmlFor="stories" className="block text-sm font-medium text-gray-100 mb-1">
-                      Number of Stories *
-                    </label>
-                    <select
-                      id="stories"
-                      name="stories"
-                      required
-                      value={formData.stories}
-                      onChange={handleChange}
-                      className="w-full px-4 py-3 bg-gray-900 border border-gray-300 rounded-lg focus:ring-2 focus:ring-[#e60459] focus:border-[#e60459] transition-all"
-                    >
-                      <option value="">Select</option>
-                      <option value="1">1</option>
-                      <option value="2">2</option>
-                      <option value="3+">3+</option>
-                    </select>
                   </div>
 
                   {/* Best Time to Call */}
@@ -403,51 +432,6 @@ const [loading, setLoading] = useState(false)
                       ))}
                     </select>
                   </div>
-
-                  {/* Service Date */}
-                  {/* <div className="relative">
-                    <label htmlFor="serviceDate" className="block text-sm font-medium text-gray-100 mb-1">
-                      Preferred Service Date
-                    </label>
-                    <div className="relative">
-                      <FiCalendar className="absolute left-3 top-1/2 transform -translate-y-1/2 text-gray-400" />
-                      <input
-                        type="date"
-                        id="serviceDate"
-                        name="serviceDate"
-                        value={formData.serviceDate}
-                        onChange={handleChange}
-                        className="pl-10 w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-[#e60459] focus:border-[#e60459] transition-all"
-                      />
-                    </div>
-                  </div> */}
-
-                  {/* Service Needed */}
-                  {/* <div className="relative">
-                    <label htmlFor="serviceNeeded" className="block text-sm font-medium text-gray-100 mb-1">
-                      Service Needed *
-                    </label>
-                    <div className="relative">
-                      <select
-                        id="serviceNeeded"
-                        name="serviceNeeded"
-                        required
-                        value={formData.serviceNeeded}
-                        onChange={handleChange}
-                        className="appearance-none pl-10 w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-[#e60459] focus:border-[#e60459] transition-all"
-                      >
-                        <option value="">Select a service</option>
-                        {serviceOptions.map((service, index) => (
-                          <option key={index} value={service}>{service}</option>
-                        ))}
-                      </select>
-                      <div className="absolute right-3 top-1/2 transform -translate-y-1/2 pointer-events-none">
-                        <svg className="w-5 h-5 text-gray-400" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
-                          <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M19 9l-7 7-7-7" />
-                        </svg>
-                      </div>
-                    </div>
-                  </div> */}
                 </div>
 
                 {/* Message */}
@@ -494,4 +478,3 @@ const [loading, setLoading] = useState(false)
     </div>
   );
 }
-

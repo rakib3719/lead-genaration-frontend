@@ -31,6 +31,14 @@ export default function Footer() {
             </div>
           </div>
 
+          {/* ’ll need a few emails with it. 
+support@flamequencher.com   (client support)  
+f
+ inance@flamequencher.com  (billing ques ons) 
+inquiries@flamequencher.com  (Public inquiries) 
+John@flamequencher.com 
+Leads@flamequencher (this should get a cc of each lead sent) */}
+
           {/* Contact & Email Info */}
           <div>
             <h4 className="text-lg font-semibold mb-6 border-b border-gray-700 pb-2">Contact & Email</h4>
@@ -38,8 +46,8 @@ export default function Footer() {
               <li className="flex items-start">
                 <FaEnvelope className="text-[#e60459] mt-1 mr-3 flex-shrink-0" />
                 <div>
-                  <p className="text-gray-400">Info Email</p>
-                  <a href="mailto:info@flamequencher.com" className="font-medium hover:text-[#e60459] transition-colors">info@flamequencher.com</a>
+                  <p className="text-gray-400">Inquiry Email</p>
+                  <a href="mailto:info@flamequencher.com" className="font-medium hover:text-[#e60459] transition-colors">inquiries@flamequencher.com </a>
                 </div>
               </li>
               <li className="flex items-start">
@@ -52,8 +60,8 @@ export default function Footer() {
               <li className="flex items-start">
                 <FaEnvelope className="text-[#e60459] mt-1 mr-3 flex-shrink-0" />
                 <div>
-                  <p className="text-gray-400">Marketing Email</p>
-                  <a href="mailto:marketing@flamequencher.com" className="font-medium hover:text-[#e60459] transition-colors">marketing@flamequencher.com</a>
+                  <p className="text-gray-400">Finance Email</p>
+                  <a href="mailto:marketing@flamequencher.com" className="font-medium hover:text-[#e60459] transition-colors">finance@flamequencher.com</a>
                 </div>
               </li>
               <li className="flex items-start">
@@ -75,7 +83,7 @@ export default function Footer() {
           <div className="flex space-x-6">
             <a href="/policy" className="text-gray-500 hover:text-[#e60459] transition-colors text-sm">Privacy Policy</a>
             <a href="/terms" className="text-gray-500 hover:text-[#e60459] transition-colors text-sm">Terms of Service</a>
-            <a href="#" className="text-gray-500 hover:text-[#e60459] transition-colors text-sm">Licenses</a>
+            <a href="#form" className="text-gray-500 hover:text-[#e60459] transition-colors text-sm"> Contact FlameQuencher</a>
           </div>
         </div>
       </div>
