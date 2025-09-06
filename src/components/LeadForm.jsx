@@ -360,7 +360,7 @@ const [loading, setLoading] = useState(false)
                   {/* URBAN OR RURAL - New Field */}
                   <div className="relative">
                     <label htmlFor="urbanOrRural" className="block text-sm font-medium text-gray-100 mb-1">
-                      Property Location *
+                      Property Location * ( Urban Or Rural)
                     </label>
                     <select
                       id="urbanOrRural"
@@ -378,7 +378,7 @@ const [loading, setLoading] = useState(false)
                   </div>
 
                   {/* Well Water */}
-                  <div className="relative">
+                  {/* <div className="relative">
                     <label htmlFor="wellWater" className="block  text-sm font-medium text-gray-100 mb-1">
                       Are you on well water? *
                     </label>
@@ -395,10 +395,10 @@ const [loading, setLoading] = useState(false)
                       <option value="No">No</option>
                       <option value="Not sure">Not sure</option>
                     </select>
-                  </div>
+                  </div> */}
 
                   {/* Home Size */}
-                  <div className="relative">
+                  {/* <div className="relative">
                     <label htmlFor="homeSize" className="block text-sm font-medium text-gray-100 mb-1">
                       Size of Home (Square Feet) *
                     </label>
@@ -412,10 +412,10 @@ const [loading, setLoading] = useState(false)
                       className="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-[#e60459] focus:border-[#e60459] transition-all"
                       placeholder="e.g. 2000"
                     />
-                  </div>
+                  </div> */}
 
                   {/* Best Time to Call */}
-                  <div className="relative">
+                  {/* <div className="relative">
                     <label htmlFor="bestTimeToCall" className="block text-sm font-medium text-gray-100 mb-1">
                       Best Time to Call *
                     </label>
@@ -431,11 +431,11 @@ const [loading, setLoading] = useState(false)
                         <option key={index} value={time}>{time}</option>
                       ))}
                     </select>
-                  </div>
+                  </div> */}
                 </div>
 
                 {/* Message */}
-                <div className="mt-6">
+                {/* <div className="mt-6">
                   <label htmlFor="message" className="block text-sm font-medium text-gray-100 mb-1">
                     Additional Details
                   </label>
@@ -451,7 +451,7 @@ const [loading, setLoading] = useState(false)
                       placeholder="Describe your plumbing issue or special requests..."
                     ></textarea>
                   </div>
-                </div>
+                </div> */}
 
                 {/* Submit Button */}
                 <div className="mt-8">

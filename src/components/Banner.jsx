@@ -25,7 +25,7 @@ export default function Banner() {
       link:'/form'
     },
     {
-      title: "Interested in becoming a FlameQuencher Authorized Vendor? ",
+      title: "Interested in becoming a FlameQuencher authorized provider?",
       description: "",
       image: banner4.src,
       buttonText: "Click Here",
